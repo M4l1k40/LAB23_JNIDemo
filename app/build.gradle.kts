@@ -12,6 +12,17 @@ android {
         targetSdk = 35
         versionCode = 1
         versionName = "1.0"
+
+        // Ajout nécessaire pour compiler le .so pour l'émulateur x86
+        ndk {
+            abiFilters += listOf("x86", "x86_64", "armeabi-v7a", "arm64-v8a")
+        }
+
+        externalNativeBuild {
+            cmake {
+                cppFlags += ""
+            }
+        }
     }
 
     externalNativeBuild {
